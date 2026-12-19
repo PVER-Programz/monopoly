@@ -1,0 +1,62 @@
+/**
+ * ============================================================================
+ *  BOARD DESIGN OVERRIDES (assets/board/board-theme.css)
+ * ============================================================================
+ *  Classic Pogo-inspired bright mint-green Monopoly board on warm emerald felt
+ *  with bold crimson diagonal banner, glossy buttons, and crisp black tile lines.
+ * ============================================================================
+ */
+:root {
+  --table-bg: #0b4a3e;
+  --table-glow: #177563;
+  --table-accent: #f2c14e;
+  --board-frame: #16382f;
+  --board-frame-trim: #e8c468;
+  --board-surface: #cde6d0;
+  --board-center-bg: #d4ebd6;
+  --board-line: #1d2f28;
+  --tile-bg: #f6faf3;
+  --tile-corner-bg: #eef6ea;
+  --ink: #15241e;
+  --ink-soft: #41574e;
+  --primary: #249e4f;
+  --primary-dark: #166e34;
+  --gold: #f5be41;
+  --gold-dark: #bd8312;
+  --coral: #d93829;
+  --surface-glass: rgba(11, 56, 47, 0.90);
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --text-light: #ffffff;
+  --text-muted: #c5e3d8;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, sans-serif;
+}
+
+/* Bright casual-game billiard-felt tabletop */
+body {
+  background:
+    radial-gradient(ellipse 85% 60% at 50% 35%, var(--table-glow) 0%, transparent 65%),
+    radial-gradient(circle at 10% 10%, rgba(255, 234, 150, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(0, 0, 0, 0.28) 0%, transparent 50%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.018) 0 1px, transparent 1px 10px),
+    var(--table-bg);
+}
+
+/* Classic rounded board bezel with crisp gold trim */
+.board-frame {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(0, 0, 0, 0.25) 100%),
+    var(--board-frame);
+  border: 3px solid var(--board-frame-trim);
+  box-shadow:
+    0 22px 54px rgba(0, 0, 0, 0.50),
+    0 6px 0 rgba(7, 26, 21, 0.85),
+    inset 0 2px 0 rgba(255, 245, 200, 0.45);
+}
+
+/* Iconic pale mint-green Monopoly board center */
+.board-center {
+  background:
+    radial-gradient(circle at 50% 45%, #e3f3e4 0%, var(--board-center-bg) 58%, #b9dcbe 100%);
+  box-shadow: inset 0 0 0 2px var(--board-line), inset 0 0 28px rgba(15, 58, 38, 0.10);
+}

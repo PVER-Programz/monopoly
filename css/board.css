@@ -1,0 +1,518 @@
+/* ============================================================================
+   CLASSIC POGO-STYLE 11×11 MONOPOLY BOARD (css/board.css)
+   ============================================================================ */
+.board-wrap {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.board-frame {
+  position: relative;
+  width: 100%;
+  max-width: min(82vh, 790px);
+  padding: clamp(7px, 1vw, 12px);
+  border-radius: 16px;
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--board-line);
+  border: 2.5px solid var(--board-line);
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: 1.54fr repeat(9, 1fr) 1.54fr;
+  grid-template-rows: 1.54fr repeat(9, 1fr) 1.54fr;
+  gap: 1.5px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Classic Mint-Green Center --- */
+.board-center {
+  grid-column: 2 / 11;
+  grid-row: 2 / 11;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 12px;
+}
+
+.center-emblem-img {
+  position: absolute;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  opacity: 0.7;
+  pointer-events: none;
+  animation: slow-spin 110s linear infinite;
+}
+
+/* Iconic Crimson Diagonal Logo Ribbon */
+.center-brand {
+  position: relative;
+  z-index: 3;
+  transform: rotate(-18deg);
+  padding: clamp(8px, 1.3vw, 14px) clamp(18px, 3.2vw, 38px);
+  background: linear-gradient(180deg, #e74234 0%, #c9241b 60%, #a51a12 100%);
+  border: 3px solid #ffffff;
+  border-radius: 6px;
+  box-shadow:
+    0 6px 0 rgba(112, 16, 11, 0.9),
+    0 14px 28px rgba(0, 0, 0, 0.32),
+    inset 0 2px 0 rgba(255, 255, 255, 0.38);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+.center-title {
+  font: 900 clamp(15px, 2.3vw, 30px)/0.95 var(--font-ui);
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 2px 0 #7a120d, 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.center-title .center-title-main {
+  display: block;
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+
+.center-title span {
+  display: block;
+  font-size: 0.60em;
+  letter-spacing: 0.20em;
+  color: #ffe8a3;
+  margin-top: 2px;
+}
+
+.center-tagline {
+  display: none;
+}
+
+/* Active Turn Ribbon inside top of green center */
+.center-turn-strip {
+  position: absolute;
+  top: clamp(6px, 1.1vw, 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--turn-color, #249e4f);
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: clamp(8px, 0.85vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: background 0.25s ease;
+}
+
+/* Central Dice Tray (clean Pogo-style white/emerald recessed tray) */
+.dice-arena {
+  position: absolute;
+  bottom: clamp(8px, 1.5vw, 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: clamp(6px, 0.9vw, 10px) clamp(12px, 1.8vw, 20px);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(16, 68, 53, 0.94), rgba(10, 46, 36, 0.96));
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.30), inset 0 2px 6px rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.2vw, 14px);
+  white-space: nowrap;
+}
+
+.dice-arena-status {
+  font-size: clamp(8px, 0.8vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #ffe694;
+  text-transform: uppercase;
+}
+
+/* Classic Angled Chance & Community Chest Deck Slots */
+.center-deck {
+  position: absolute;
+  z-index: 2;
+  width: clamp(54px, 9.2vw, 102px);
+  height: clamp(36px, 6vw, 66px);
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid #ffffff;
+  box-shadow:
+    3px 3px 0 rgba(0, 0, 0, 0.16),
+    6px 7px 14px rgba(0, 0, 0, 0.22);
+  outline: 1.5px dashed rgba(29, 47, 40, 0.45);
+  outline-offset: 4px;
+  transition: transform 0.2s ease;
+}
+
+.center-deck .deck-icon { font-size: clamp(14px, 1.9vw, 24px); line-height: 1; }
+.center-deck .deck-label {
+  font-size: clamp(5px, 0.58vw, 7.5px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.center-deck.chance-deck {
+  top: 15%;
+  left: 9%;
+  transform: rotate(-18deg);
+  background: linear-gradient(155deg, #ff9933, #e6601e);
+}
+
+.center-deck.chest-deck {
+  bottom: 19%;
+  right: 9%;
+  transform: rotate(-18deg);
+  background: linear-gradient(155deg, #4cb4f0, #1f6db3);
+}
+
+.center-deck.drawing {
+  animation: deck-shake 0.45s ease;
+}
+
+/* --- Individual Classic Monopoly Tiles --- */
+.board-space {
+  position: relative;
+  background: var(--tile-bg);
+  border: 0;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  min-width: 0;
+  min-height: 0;
+  color: var(--ink);
+  transition: transform 0.14s ease, box-shadow 0.15s ease, z-index 0s;
+}
+
+.board-space:hover {
+  z-index: 9;
+  transform: scale(1.07);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 2.5px var(--gold);
+}
+
+/* Classic Corner Tiles */
+.board-space.corner {
+  background: var(--tile-corner-bg);
+}
+
+.board-space[data-index="0"] {
+  background: linear-gradient(135deg, #fffbe8 0%, #f9e1a0 100%);
+}
+.board-space[data-index="0"] .space-label {
+  color: #c9241b;
+  font-size: clamp(8px, 1.05vw, 13px) !important;
+}
+
+.board-space[data-index="10"] {
+  background:
+    linear-gradient(225deg, #f37b2d 0%, #f37b2d 46%, #fffdf7 46%, #fffdf7 100%);
+}
+.board-space[data-index="10"] .space-label {
+  color: #1c2c26;
+}
+
+.board-space[data-index="20"] {
+  background: linear-gradient(135deg, #fff5eb 0%, #fde1ce 100%);
+}
+
+.board-space[data-index="30"] {
+  background: linear-gradient(135deg, #ffefef 0%, #f7d0cc 100%);
+}
+
+.board-space.corner .space-icon {
+  font-size: clamp(16px, 2.4vw, 31px);
+  position: static;
+  opacity: 1;
+  margin-bottom: 1px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+}
+
+.board-space.corner .space-label {
+  font-size: clamp(5.5px, 0.68vw, 9px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0 3px;
+}
+
+.space-corner-badge {
+  font-size: clamp(4.5px, 0.5vw, 7px);
+  font-weight: 900;
+  color: #b52119;
+  letter-spacing: 0.03em;
+  margin-top: 1px;
+}
+
+/* Bold Glossy Classic Color Bands (facing inward) */
+.space-band {
+  position: absolute;
+  background: var(--band, #9e9378);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.14) 100%);
+  box-shadow: 0 0 0 1px var(--board-line);
+}
+
+.bottom-edge .space-band { top: 0; left: 0; right: 0; height: 25%; }
+.top-edge .space-band    { bottom: 0; left: 0; right: 0; height: 25%; }
+.left-edge .space-band   { right: 0; top: 0; bottom: 0; width: 25%; }
+.right-edge .space-band  { left: 0; top: 0; bottom: 0; width: 25%; }
+
+.space-label {
+  font-size: clamp(5.5px, 0.66vw, 9px);
+  line-height: 1.05;
+  font-weight: 800;
+  color: #13221c;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  padding: 0 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  pointer-events: none;
+}
+
+.space-cost {
+  font-size: clamp(5.2px, 0.6vw, 8.2px);
+  font-weight: 800;
+  color: #1d4234;
+  margin-top: 1px;
+  pointer-events: none;
+}
+
+.space-icon {
+  font-size: clamp(9px, 1.2vw, 16px);
+  line-height: 1;
+  pointer-events: none;
+}
+
+.bottom-edge:not(.corner) .space-content { padding-top: 26%; }
+.top-edge:not(.corner) .space-content    { padding-bottom: 26%; }
+.left-edge:not(.corner) .space-content   { padding-right: 26%; }
+.right-edge:not(.corner) .space-content  { padding-left: 26%; }
+
+.space-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 2px;
+  overflow: hidden;
+}
+
+.board-space.corner .space-content {
+  justify-content: center;
+}
+
+/* Ownership crisp border indicator */
+.owner-indicator {
+  position: absolute;
+  inset: 0;
+  border: 3.5px solid transparent;
+  pointer-events: none;
+  z-index: 2;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.board-space.owned .owner-indicator {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+
+.board-space.current-location {
+  z-index: 5;
+  box-shadow: inset 0 0 0 3px #f5be41, 0 0 16px rgba(245, 190, 65, 0.72);
+}
+
+.board-space.monopoly-tile .space-band {
+  background-image: linear-gradient(115deg, rgba(255,255,255,0) 25%, rgba(255,255,255,0.55) 50%, rgba(255,255,255,0) 75%);
+  background-size: 220% 100%;
+  animation: shimmer 2.8s ease-in-out infinite;
+}
+
+/* Classic Plastic Green Houses & Red Hotel on the color bar */
+.building-row {
+  position: absolute;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.bottom-edge .building-row { top: 2px; left: 0; right: 0; }
+.top-edge .building-row    { bottom: 2px; left: 0; right: 0; }
+.left-edge .building-row   { right: 2px; top: 0; bottom: 0; flex-direction: column; }
+.right-edge .building-row  { left: 2px; top: 0; bottom: 0; flex-direction: column; }
+
+.house-pip {
+  width: clamp(7px, 0.88vw, 11px);
+  height: clamp(7px, 0.88vw, 11px);
+  background: linear-gradient(180deg, #43d15d 0%, #1d8a32 100%);
+  border: 1px solid #0e4a19;
+  border-radius: 2px;
+  clip-path: polygon(50% 0%, 100% 42%, 100% 100%, 0% 100%, 0% 42%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  animation: pip-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hotel-pip {
+  width: clamp(11px, 1.35vw, 17px);
+  height: clamp(9px, 1.05vw, 13px);
+  background: linear-gradient(180deg, #ff5644 0%, #b91c12 100%);
+  border: 1.5px solid #fff6d1;
+  border-radius: 2px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  animation: pip-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Floating Player Token Layer */
+.token-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.board-token {
+  position: absolute;
+  width: clamp(25px, 3.2vw, 38px);
+  height: clamp(25px, 3.2vw, 38px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: clamp(14px, 1.75vw, 21px);
+  background: radial-gradient(circle at 30% 25%, #ffffff, #ececec);
+  border: 3px solid var(--token-color, #fff);
+  box-shadow:
+    0 3px 0 rgba(0, 0, 0, 0.38),
+    0 7px 14px rgba(0, 0, 0, 0.42);
+  transform: translate(-50%, -50%);
+  transition: left 0.14s ease-out, top 0.14s ease-out;
+  will-change: left, top, transform;
+}
+
+.board-token img {
+  width: 72%;
+  height: 72%;
+  object-fit: contain;
+}
+
+.board-token.active-turn {
+  z-index: 18;
+  box-shadow:
+    0 0 0 3px #ffe68a,
+    0 0 18px var(--token-color, var(--gold)),
+    0 4px 0 rgba(0, 0, 0, 0.42),
+    0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+.board-token.hopping {
+  animation: token-hop 0.15s cubic-bezier(0.28, 0.84, 0.42, 1);
+}
+
+/* Center-board Buy / Auction Overlay Card (Classic Pogo!) */
+.center-action-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: rgba(11, 56, 44, 0.46);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.18s ease;
+}
+
+.center-action-overlay .deed-card {
+  width: min(295px, 92%);
+  animation: modal-in 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.48), 0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+/* Floating Cash Delta */
+.cash-delta {
+  position: fixed;
+  z-index: 68;
+  pointer-events: none;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 4px 11px;
+  border-radius: 999px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+  animation: delta-float 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cash-delta.pos {
+  color: #fff;
+  background: linear-gradient(180deg, #2ecc71, #1e8449);
+  border: 2px solid #fff;
+}
+
+.cash-delta.neg {
+  color: #fff;
+  background: linear-gradient(180deg, #e74c3c, #a93226);
+  border: 2px solid #fff;
+}
+
+.board-note {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+}
+
+.board-note span { color: var(--gold); }
+
+@media (max-width: 720px) {
+  .board-frame { padding: 5px; border-radius: 12px; }
+  .space-label { font-size: clamp(4.6px, 1.02vw, 7px); -webkit-line-clamp: 1; }
+  .space-cost { font-size: clamp(4.3px, 0.92vw, 6.2px); }
+  .space-icon { display: none; }
+  .board-space.corner .space-icon { display: block; font-size: clamp(13px, 3.2vw, 19px); }
+  .board-space.corner .space-label { font-size: clamp(4.6px, 1vw, 6.4px); }
+  .space-corner-badge { display: none; }
+  .center-deck { display: none; }
+  .center-turn-strip { display: none; }
+  .dice-arena { padding: 4px 10px; gap: 6px; bottom: 6px; }
+  .center-action-overlay { padding: 6px; }
+  .center-action-overlay .deed-card { width: 96%; }
+}

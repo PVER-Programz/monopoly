@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b2220">
+  <meta name="description" content="A tactile, theme-moddable South Indian property trading board game with animated tokens, 3D pip dice, and live Theme Lab.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>Monsoon Millionaires — A South Indian Property Game</title>
+  <!-- TODO(security): Google Fonts stylesheet is dynamic per user-agent so SRI hashes are not applied; self-host fonts under assets/ for fully offline strict SRI. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/board/board-theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="ambient-bg" class="ambient-bg" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#setup-screen">
+      <span class="brand-crest" id="brand-mark">✺</span>
+      <span>
+        <span id="brand-title">MONSOON</span>
+        <span class="brand-accent" id="brand-accent">MILLIONAIRES</span>
+        <small id="brand-subtitle">A South Indian Property Game</small>
+      </span>
+    </a>
+
+    <div class="top-center">
+      <span class="hud-pill"><span class="dot"></span><span id="round-indicator">Round 1</span></span>
+      <span class="hud-pill"><span id="theme-pill-label">monsoon-millionaires</span></span>
+      <span class="hud-pill" id="save-status">Ready to play</span>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" class="icon-button" id="theme-lab-button" aria-label="Open Theme Lab" title="Open Theme Lab (customize / import / export)">🎨 <span class="btn-label">Theme Lab</span></button>
+      <button type="button" class="icon-button active" id="sound-toggle" aria-label="Mute sound" title="Toggle sound effects">🔊</button>
+      <button type="button" class="icon-button" id="help-button" aria-label="How to play" title="How to play">?</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== TITLE / LOBBY SCREEN ===================== -->
+    <section id="setup-screen" class="setup-screen">
+      <div class="setup-copy">
+        <div class="eyebrow"><span>✦</span> <span id="hero-eyebrow">THE SOUTHERN CIRCUIT</span></div>
+        <h1>
+          <span id="hero-headline">Make your mark</span><br>
+          <em id="hero-headline-accent">on the map.</em>
+        </h1>
+        <p id="hero-description">From Bengaluru’s buzzing avenues to the breezy shores of Kochi — roll the dice, build landmark empires, complete colour monopolies, and outplay your rivals.</p>
+
+        <div class="setup-card">
+          <div class="setup-card-top">
+            <span class="section-label">SELECT PLAYERS &amp; TOKENS</span>
+            <div class="player-count-control">
+              <button type="button" id="count-minus" aria-label="Fewer players">−</button>
+              <strong id="player-count">3</strong>
+              <button type="button" id="count-plus" aria-label="More players">+</button>
+            </div>
+          </div>
+
+          <div id="player-configs" class="player-configs"></div>
+
+          <div class="setup-footer">
+            <div class="game-mode">
+              <span class="mode-icon">♟</span>
+              <span>
+                <strong>Pass &amp; Play + CPU</strong>
+                <small>Click any character icon to swap token</small>
+              </span>
+            </div>
+            <div class="setup-footer-actions">
+              <button type="button" class="primary-button" id="start-game">PLAY NOW <span>→</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img id="hero-skyline-img" class="hero-skyline-img" src="assets/board/hero-skyline.svg" alt="Illustrated skyline artwork">
+        <div class="hero-vignette"></div>
+        <div class="hero-stamp">
+          <span id="hero-stamp-symbol">₹</span>
+          <small>EDITION</small>
+        </div>
+        <div class="floating-token token-a" id="hero-token-a" aria-hidden="true">🐅</div>
+        <div class="floating-token token-b" id="hero-token-b" aria-hidden="true">🦚</div>
+        <div class="floating-token token-c" id="hero-token-c" aria-hidden="true">🪷</div>
+        <div class="hero-caption">
+          <span id="hero-coords">13° 04' N · 80° 17' E</span>
+          <strong id="hero-quote">A little luck. A lot of ambition.</strong>
+        </div>
+      </div>
+
+      <div class="setup-bottom">
+        <span id="hero-footer-left">INSPIRED BY THE COLOURS, CITIES &amp; CULTURES OF SOUTH INDIA</span>
+        <span id="hero-footer-right">CHENNAI · KOCHI · BENGALURU · HYDERABAD</span>
+      </div>
+    </section>
+
+    <!-- ===================== ACTIVE GAME TABLE ===================== -->
+    <section id="game-screen" class="game-screen hidden">
+      <div class="game-layout">
+        <!-- Left HUD: Players, Roll & Log -->
+        <aside class="side-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-kicker">AROUND THE TABLE</span>
+              <h2>Players</h2>
+            </div>
+            <span class="badge-count" id="players-badge">3</span>
+          </div>
+
+          <div class="game-tools">
+            <button type="button" class="subtle-button" id="trade-button">⇄ Trade</button>
+            <button type="button" class="subtle-button" id="save-button">▣ Save</button>
+            <button type="button" class="subtle-button" id="new-game-button">↻ Lobby</button>
+          </div>
+
+          <div id="player-list" class="player-list"></div>
+
+          <div class="turn-panel">
+            <div class="turn-header">
+              <span class="turn-label">CURRENT TURN</span>
+              <span class="doubles-pips" id="doubles-pips" title="Consecutive doubles streak (3 sends to jail)"></span>
+            </div>
+            <div class="turn-person">
+              <span class="turn-token-badge" id="turn-token">🐅</span>
+              <div>
+                <strong id="turn-name">Player 1</strong>
+                <small id="turn-message">Ready to roll!</small>
+              </div>
+            </div>
+            <button type="button" id="roll-button" class="roll-button">
+              <span class="roll-icon">⚄</span>
+              <span id="roll-button-text">ROLL DICE</span>
+            </button>
+            <div class="roll-shortcut">Press SPACE or ENTER to roll</div>
+            <div class="jail-actions" id="jail-actions"></div>
+          </div>
+
+          <div class="log-panel">
+            <div class="log-title">✦ TABLE FEED</div>
+            <div id="game-log" class="game-log"></div>
+          </div>
+        </aside>
+
+        <!-- Center Physical Board -->
+        <div class="board-wrap">
+          <div class="board-frame">
+            <div id="board" class="board">
+              <div class="board-center">
+                <img id="center-emblem-img" class="center-emblem-img" src="assets/board/center-emblem.svg" alt="" aria-hidden="true">
+
+                <div class="center-deck chance-deck" id="chance-deck" aria-hidden="true">
+                  <span class="deck-icon" id="chance-deck-icon">🪁</span>
+                  <span class="deck-label" id="chance-deck-label">CHANCE</span>
+                </div>
+
+                <div class="center-deck chest-deck" id="chest-deck" aria-hidden="true">
+                  <span class="deck-icon" id="chest-deck-icon">🎁</span>
+                  <span class="deck-label" id="chest-deck-label">CHEST</span>
+                </div>
+
+                <div class="center-brand">
+                  <div class="center-title">
+                    <span class="center-title-main" id="center-title-main">MONSOON</span>
+                    <span id="center-title-accent">MILLIONAIRES</span>
+                  </div>
+                  <div class="center-tagline" id="center-tagline">A South Indian Property Game</div>
+                </div>
+
+                <div class="dice-arena" id="dice-arena" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+          <div class="board-note"><span>✦</span> <span id="board-note-text">40 STOPS · 5 STATES · 1 EMPIRE</span></div>
+        </div>
+
+        <!-- Right HUD: Title Deed Inspector & Portfolio -->
+        <aside class="right-panel">
+          <div id="inspector"></div>
+
+          <div class="owned-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="panel-kicker">YOUR PORTFOLIO</span>
+                <h2>Owned Deeds</h2>
+              </div>
+              <span class="badge-count" id="owned-total">0</span>
+            </div>
+            <div id="owned-list" class="owned-list"></div>
+          </div>
+
+          <div class="quick-rules">
+            <span>✦ QUICK RULES</span>
+            <p id="quick-rules-text">Roll doubles to go again! Complete a colour set to double rent and unlock houses &amp; hotels.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Layer -->
+  <div id="modal-layer" class="modal-layer hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- 1) Moddable Theme & Game Assets (edit assets/ to completely re-skin!) -->
+  <script src="assets/theme.js"></script>
+  <script src="assets/properties/places.js"></script>
+  <script src="assets/tokens/characters.js"></script>
+  <script src="assets/cards/decks.js"></script>
+  <script src="assets/sounds/sound-pack.js"></script>
+
+  <!-- 2) Core Game Engine (theme-agnostic & safe DOM rendering) -->
+  <script src="js/dom.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/dice.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/players.js"></script>
+  <script src="js/properties.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/trading.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
